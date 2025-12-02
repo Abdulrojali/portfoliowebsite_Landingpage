@@ -26,6 +26,9 @@
         <h3>{{ detailProject.title }}</h3>
         <p>{{ detailProject.desc }}</p>
         <b>{{ detailProject.tech }}</b>
+   <a :href="detailProject.linkGithub" target="_blank">
+  <button class="btn">view github</button>
+</a>
         </div>
       </div>
     </div>
@@ -101,75 +104,70 @@ const detailProject= projects[route.params.id]
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
-  padding: 30px 15px;
+  gap: 40px;
+  padding: 40px 15px;
 }
 
-/* ========== SECTION VIDEO ========== */
+/* ================= VIDEO SECTION ================= */
 .section-detail-Video-Demo,
 .section-detail{
   width: 100%;
   max-width: 1200px;
-  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 10px 0;
+  gap: 25px;
+  padding: 20px 0;
 }
 
-.section-detail-Video-Demo video{
+/* video / iframe */
+.videos iframe{
   width: 100%;
   max-width: 1100px;
+  aspect-ratio: 16/9;
   border-radius: 12px;
-  padding: 15px;               /* padding ditambahkan */
-  background: #ffffff10;       /* biar terlihat punya frame */
-  margin: 10px 0 25px;         /* jarak biar tidak mepet */
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* slight shadow */
+  padding: 10px;
+  background: #ffffff10;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
-/* ========== DESKRIPSI ========== */
+
+/* ================= DESKRIPSI ================= */
 .deskripsi{
   width: 100%;
   max-width: 900px;
   text-align: start;
-  padding: 20px 20px;
+  padding: 10px 20px;
 }
 
 .deskripsi h3{
-  font-size: 3rem;
+  font-size: 2.5rem;
   font-weight: 800;
-  text-transform: capitalize;
   margin-bottom: 10px;
+  text-transform: capitalize;
 }
 
 .deskripsi p{
-  margin-bottom: 5px;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 300;
-  text-transform: lowercase;
+  margin-bottom: 8px;
 }
 
 .deskripsi b{
-   margin-bottom: 5px;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 600;
 }
-.section-detail{
-  height: 100vh;
-}
-/* ========== IMAGE ========== */
+
+/* ================= IMAGE ================= */
 .section-detail img{
   width: 100%;
-  max-width: 650px;   /* ukuran gambar diperkecil */
+  max-width: 650px;
   border-radius: 12px;
-  padding: 15px;      /* padding agar tidak menempel */
-  background: #ffffff10; 
-  margin: 10px 0 25px; /* jarak atas & bawah lebih rapi */
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* opsional: sedikit bayangan */
+  padding: 10px;
+  background: #ffffff10;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
-/* ========== BUTTON BACK ========== */
+/* ================= BUTTON BACK ================= */
 .btn-back{
   padding: 10px 20px;
   background-color: blue;
@@ -184,35 +182,51 @@ const detailProject= projects[route.params.id]
   z-index: 1000;
 }
 
-/* ========== RESPONSIVE BREAKPOINTS ========== */
-
-/* Tablet */
+/* ================= TABLET ================= */
 @media (max-width: 992px) {
+
+  .detailProject{
+    padding: 30px 12px;
+    gap: 30px;
+  }
+
+  .deskripsi{
+    padding: 10px 10px;
+  }
+
   .deskripsi h3{
-    font-size: 2.4rem;
+    font-size: 2rem;
   }
+
   .deskripsi p{
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
+
   .deskripsi b{
-    font-size: 1.3rem;
+    font-size: 1.2rem;
   }
 }
 
-/* Mobile */
+.btn{
+  padding: 10px 5px;
+  margin-left: 30px;
+  background-color: blue;
+  color: white;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2em;
+}
+/* ================= MOBILE ================= */
 @media (max-width: 600px) {
 
   .detailProject{
     padding: 20px 10px;
-    gap: 20px;
-  }
-
-  .deskripsi{
-    padding: 5px 10px;
+    gap: 25px;
   }
 
   .deskripsi h3{
-    font-size: 1.8rem;
+    font-size: 1.6rem;
   }
 
   .deskripsi p{
@@ -220,14 +234,14 @@ const detailProject= projects[route.params.id]
   }
 
   .deskripsi b{
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
 
   .btn-back{
     font-size: 0.9rem;
-    padding: 7px 15px;
-    top: 15px;
-    left: 15px;
+    padding: 7px 14px;
+    top: 12px;
+    left: 12px;
   }
 }
 
